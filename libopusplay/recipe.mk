@@ -10,7 +10,7 @@ libopusplay_DEPENDENCIES =      opusfile
 
 # What files we need to download, and where from.
 libopusplay_GIT_REPO =          https://github.com/KallistiOS/libopusplay
-libopusplay_GIT_HASH =          1f8eaf7e3855d9c93c1e80095ea37364e5ccb7a3
+libopusplay_GIT_HASH =          242f2b2980ae0edd1006fb04a498f7a0be5bd6d7
 libopusplay_DOWNLOAD_URL =      ${libopusplay_GIT_REPO}/archive/${libopusplay_GIT_HASH}.tar.gz
 
 libopusplay_TARGET =            libopusplay.a
