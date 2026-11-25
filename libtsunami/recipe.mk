@@ -9,7 +9,7 @@ libtsunami_DEPENDENCIES =      libparallax
 
 # What files we need to download, and where from.
 libtsunami_GIT_REPO =          https://github.com/KallistiOS/libtsunami
-libtsunami_GIT_HASH =          f1fa63b1b64b38ffdbf107037b446388c91b4e72
+libtsunami_GIT_HASH =          b444bf2fdffca12e92b2c5b9bb938c98fa232011
 libtsunami_DOWNLOAD_URL =      ${libtsunami_GIT_REPO}/archive/${libtsunami_GIT_HASH}.tar.gz
 
 libtsunami_TARGET =            libtsunami.a
