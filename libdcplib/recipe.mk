@@ -7,7 +7,7 @@ libdcplib_SHORT_DESC =        A portable game programming library
 
 # What files we need to download, and where from.
 libdcplib_GIT_REPO =          https://github.com/KallistiOS/libdcplib
-libdcplib_GIT_HASH =          0553d0f1e04e4349668912255d9cb1cf9dcdd3a5
+libdcplib_GIT_HASH =          53d0db7c440f1085b0cec316d0bb6c53f5726c31
 libdcplib_DOWNLOAD_URL =      ${libdcplib_GIT_REPO}/archive/${libdcplib_GIT_HASH}.tar.gz
 
 libdcplib_TARGET =            libdcplib.a
