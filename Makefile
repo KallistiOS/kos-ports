@@ -135,6 +135,9 @@ ${2}: $$(if $${${2}_ARCH_SUPPORTED},${1}/.stamp_installed)
 clean-${2}:
 	-rm -rf ${KOS_PORTS}/${2}/build-${KOS_ARCH}
 
+distclean-${2}: clean-${2}
+	-rm -rf ${KOS_PORTS}/${2}/inst ${KOS_PORTS}/${2}/dist ${KOS_PORTS}/${2}/build
+
 rebuild-${2}: clean-${2} ${2}
 
 .NOTPARALLEL: rebuild-${2}
@@ -164,8 +167,9 @@ failed:
 
 clean: $(foreach p,${ARCH_PACKAGES},clean-${p})
 
-distclean: clean
+distclean: clean $(foreach p,${ARCH_PACKAGES},distclean-${p})
 	-rm -f ${KOS_PORTS}/version_override.mk
 	-rm -f ${KOS_PORTS}/config.*.cache
+	-rm -rf lib examples include
 
 update: $(foreach p,${PACKAGES},$(if ${${p}_GIT_REPO},update-${p}))
