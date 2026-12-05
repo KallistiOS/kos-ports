@@ -5,7 +5,7 @@ libparallax_MAINTAINER =        Nobody
 libparallax_LICENSE =           KOS License
 libparallax_SHORT_DESC =        Simple (mostly 2D) game API library
 
-libparallax_DEPENDENCIES =      kos-png kos-jpeg libkmg
+libparallax_DEPENDENCIES =      libkmg libimageload
 
 # What files we need to download, and where from.
 libparallax_GIT_REPO =          https://github.com/KallistiOS/libparallax
