@@ -22,50 +22,28 @@ sourced your KallistiOS `environ.sh` file in your current terminal.
    but `wget` may be set as an alternative in `config.mk`.
 2. GNU make and Bash. Other make tools and shells have not been tested and
    may not work properly.
-3. Git and CMake may be required for some packages in the collection.
-4. Python is required to validate packages. If you don't have Python and wish to
-   skip validation, you can set this in `config.mk`.
+3. GNU autotools and CMake may be required for some packages in the collection.
 
 ### Building a port
-kos-ports was modelled after the FreeBSD ports collection, so some users may
-be familiar with the usage.
-
-To build a port, simply enter its directory and type `make install clean`.
+To build a port, simply type `make <portname>`. Typically all ports are merely
+built at once by performing a `make` without specifying an individual port.
 
 The package management scripts should fetch, unpack, patch, and build the package
 as well as any dependencies, then clean up files after itself. Once built, the
-package's headers will be available in `kos-ports/include` and the built library
-in `kos-ports/lib`. These paths are automatically included in your build flags if
+package's headers will be available in `$KOS_SYSROOT/include` and the built library
+in `$KOS_SYSROOT/lib`. These paths are automatically included in your build flags if
 you are using the KOS Makefile system.
 
 ## Using the ports tree
-There are a few available `make` targets that can be used in each port directory:
+There are a few available `make` targets that can be used from the top level directory:
 
-- **install**: Perform all steps to download, patch, build, and install the port in
-               question.
-- **clean**: Clean up any dist files and intermediate build results.
-- **uninstall**: Uninstall the port. This does not make sure dependencies are still
-                 fulfilled, so keep that in mind!
-- **portinfo**: Print to the terminal a description and various metadata about the
-                port in question.
+- **clean**     : Clean up any intermediate build results.
+- **distclean** : Perform standard clean, but also removed cached config and version
+                  data, as well as old-format kos-ports data.
+- **update**    : For ports that operate from a git branch, check for updates,
+                  and if available build and install them.
 
-### Managing all ports
-The following helper scripts are provided in the `utils` directory to perform
-the above operations on **all** ports in the tree:
-- `build-all.sh` will **install** all ports.
-- `uninstall-all.sh` will **uninstall** all ports.
-- `clean-all.sh` will **clean** all ports.
-
-#### Lesser used targets (mainly for internal use):
-- **version-check**: Check the version of the port that is currently installed.
-- **depends-check**: Check if all dependencies of the port are installed.
-- **abi-check**: Check if the current KOS floating-point ABI is compatible.
-- **fetch**: Download dist files from upstream.
-- **validate-dist**: Check downloaded distfiles for validity, if enabled.
-- **unpack**: Unpack any fetched packages for the port.
-- **build-stamp**: Build the port, but do not install it.
-- **clean-dist**: Clean up any dist files. Does not clean build files.
-- **clean-build**: Cleans up build files, leaving dist files in place.
+Each of these targets can also be appended with `-<portname>` to run for only that port.
 
 ## Porting a new library
 Porting a new library is meant to be a relatively simple task. Take a look at
