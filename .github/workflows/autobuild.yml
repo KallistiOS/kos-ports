@@ -41,8 +41,8 @@ jobs:
 
     - uses: actions/checkout@v7
       with:
-        repository: pcercuei/KallistiOS
-        ref: kos-ports-ng
+        repository: KallistiOS/KallistiOS
+        ref: master
         path: KallistiOS
 
     - name: add-dependencies
