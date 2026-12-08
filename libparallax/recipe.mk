@@ -9,7 +9,7 @@ libparallax_DEPENDENCIES =      libkmg libimageload
 
 # What files we need to download, and where from.
 libparallax_GIT_REPO =          https://github.com/KallistiOS/libparallax
-libparallax_GIT_HASH =          a7591bb0d6065e6c5b7663741054c51a5aeb1ea2
+libparallax_GIT_HASH =          c1cf58411d60380160fa20047196b13667f54ca9
 libparallax_DOWNLOAD_URL =      ${libparallax_GIT_REPO}/archive/${libparallax_GIT_HASH}.tar.gz
 
 libparallax_TARGET =            libparallax.a
