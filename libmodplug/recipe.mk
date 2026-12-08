@@ -8,6 +8,5 @@ libmodplug_SHORT_DESC =        A library for MOD-like tracker music formats
 libmodplug_PORT_BUILD =        cmake
 
 # What files we need to download, and where from.
-libmodplug_GIT_REPO =          https://github.com/Konstanty/libmodplug
-libmodplug_GIT_HASH =          v${libmodplug_PORTVERSION}
-libmodplug_DOWNLOAD_URL =      ${libmodplug_GIT_REPO}/archive/refs/tags/${libmodplug_GIT_HASH}.tar.gz
+libmodplug_DOWNLOAD_URL =      https://github.com/Konstanty/libmodplug/archive/refs/tags/v${libmodplug_PORTVERSION}.tar.gz
+libmodplug_DOWNLOAD_SHA256 =   d85366ca22cd27861811a2713545ff03d140dca38a111595dfe4bbd00d149d93
