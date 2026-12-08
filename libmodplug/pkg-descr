@@ -7,4 +7,4 @@ This library, unlike those for Ogg Vorbis and MP3, does not provide sound output
 directly. Look at the example included with KOS for more information about using
 this library for your music.
 
-URL: http://modplug-xmms.sourceforge.net/
+URL: https://modplug-xmms.sourceforge.net/
