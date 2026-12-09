@@ -1,5 +1,6 @@
 # Port Metadata
 miniaudio_PORTVERSION =       dev-0.12
+miniaudio_ARCHS =             dreamcast
 
 miniaudio_MAINTAINER =        mackron
 miniaudio_LICENSE =           Public Domain/MIT No Attribution
@@ -16,4 +17,4 @@ miniaudio_GIT_HASH =          04429abf58dfd79b161e70fbd01e62d7a61cc760
 miniaudio_GIT_BRANCH =        ${miniaudio_PORTVERSION}
 miniaudio_DOWNLOAD_URL =      ${miniaudio_GIT_REPO}/archive/${miniaudio_GIT_HASH}.tar.gz
 
-miniaudio_CMAKE_ARGS =       -DMINIAUDIO_ENABLE_DREAMCAST=ON
+miniaudio_CMAKE_ARGS =       -DMINIAUDIO_ENABLE_ONLY_SPECIFIC_BACKENDS=ON -DMINIAUDIO_ENABLE_DREAMCAST=ON
