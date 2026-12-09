@@ -23,7 +23,7 @@ stable:
 	-$(MAKE) -k -C ${KOS_PORTS} all_nested
 	-@$(MAKE) --no-print-directory -C ${KOS_PORTS} failed
 
-PKG_CONFIG_ENV := PKG_CONFIG_LIBDIR=${KOS_SYSROOT}/lib/pkgconfig:${KOS_SYSROOT}/share/pkgconfig PKG_CONFIG_SYSROOT_DIR=${KOS_SYSROOT}
+PKG_CONFIG_ENV := PKG_CONFIG_LIBDIR=${KOS_SYSROOT}/lib/pkgconfig:${KOS_SYSROOT}/share/pkgconfig
 BUILD_ENV := CC=kos-cc RANLIB=kos-ranlib AR=kos-ar
 
 # Include the recipes
