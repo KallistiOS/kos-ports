@@ -10,7 +10,7 @@ miniaudio_REQUIRES_ABI =      -m4-single
 
 miniaudio_PORT_BUILD =        cmake
 
-miniaudio_DEPENDENCIES =      opusfile
+miniaudio_DEPENDENCIES =      opusfile libvorbis
 
 miniaudio_GIT_REPO =          https://github.com/mackron/miniaudio
 miniaudio_GIT_HASH =          04429abf58dfd79b161e70fbd01e62d7a61cc760
