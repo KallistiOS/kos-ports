@@ -1,5 +1,5 @@
 # Port Metadata
-libzip_PORTVERSION =       1.0.1
+libzip_PORTVERSION =       1.12.1
 
 libzip_MAINTAINER =        Damian Parrino <bucanero@users.noreply.github.com>
 libzip_LICENSE =           3-clause BSD license
@@ -13,7 +13,9 @@ libzip_DEPENDENCIES =      zlib
 
 # What files we need to download, and where from.
 libzip_DOWNLOAD_URL =      https://libzip.org/download/libzip-${libzip_PORTVERSION}.tar.gz
-libzip_DOWNLOAD_SHA256 =   0cef914d8f5105ccac44484f61413daa08d7204758e77240a4d20ebf967f3d49
+libzip_DOWNLOAD_SHA256 =   3b66fe92cbc768d8d4d16e1427bfb7399e15d9c2795c2fc482e7b30a6332a422
 
 # Set cmake options
-libzip_CMAKE_ARGS =        -Wno-dev -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+libzip_CMAKE_ARGS =        -DBUILD_SHARED_LIBS=OFF -DENABLE_LZMA=OFF -DENABLE_ZSTD=OFF \
+                           -DENABLE_FDOPEN=OFF -DBUILD_TOOLS=OFF -DBUILD_REGRESS=OFF \
+                           -DBUILD_OSSFUZZ=OFF -DBUILD_EXAMPLES=OFF
