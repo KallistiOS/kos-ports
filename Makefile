@@ -146,7 +146,7 @@ update-${2}:
 	$$(if ${${2}_GIT_REPO},,$$(error ${2} package is not updatable.))
 	$$(eval LATEST:=$$(firstword $$(shell git ls-remote ${${2}_GIT_REPO}.git $$(or ${${2}_GIT_BRANCH},HEAD))))
 	@echo ${2} $$(if $$(findstring ${${2}_GIT_HASH},$${LATEST}),is up to date.,updated to $${LATEST})
-	@if [ "${${2}_GIT_HASH}" != "$${LATEST}" ] ; then \
+	@if [ "${${2}_GIT_HASH}" != "$${LATEST}" -a -n "$${LATEST}" ] ; then \
 		echo "${2}_GIT_HASH = $${LATEST}" >> ${KOS_PORTS}/version_override.mk ; \
 	fi
 
