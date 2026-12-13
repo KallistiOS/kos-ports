@@ -33,6 +33,7 @@ jobs:
       fail-fast: false
       matrix:
         package: ${{ fromJSON(needs.matrix.outputs.matrix) }}
+        kos_version: [ master, v2.2.x ]
     env:
       package: ${{ fromJSON(matrix.package).package }}
 
@@ -42,7 +43,7 @@ jobs:
     - uses: actions/checkout@v7
       with:
         repository: KallistiOS/KallistiOS
-        ref: master
+        ref: ${{ matrix.kos_version }}
         path: KallistiOS
 
     - name: add-dependencies
