@@ -9,14 +9,17 @@ MRUBY_BUILD_KOS_ARCH_DIR = $(MRUBY_BUILD_DIR)/$(KOS_ARCH)
 MRUBY_COMPILER = mrbc
 MRUBY_INSTALL_DIR = $(DC_TOOLS_BASE)
 
-# Check Rake availability and set the mruby build command
-# On DreamSDK based on MinGW-w64/MSYS2, the "command -v rake" instruction
-# doesn't work because the executable flag ("x") isn't properly set. So we're
-# testing the expected path directly ("/mingw64/bin/rake").
-export RAKE_AVAILABLE := $(shell \
-	(command -v rake >/dev/null 2>&1 || [ -f /mingw64/bin/rake ]) && \
-	rake --version >/dev/null 2>&1 && \
-	echo "1" || echo "0")
+# Check for Rake availability and define the mruby build command
+# On DreamSDK, this value is always "0", even if Rake is installed: Ruby is a
+# native Windows program, so it cannot execute the KallistiOS wrappers (shell
+# scripts such as "kos-cc"). With "0", mruby uses the DreamSDK wrappers instead
+# (e.g., "kos-cc.exe", which in turn runs the "kos-cc" script), and "rake" is
+# invoked directly.
+ifeq ($(ENVIRONMENT_NAME),DreamSDK)
+export RAKE_AVAILABLE := 0
+else
+export RAKE_AVAILABLE := $(shell command -v rake >/dev/null 2>&1 && echo "1" || echo "0")
+endif
 
 # Handling DreamSDK wrappers if needed; it will only happen in this environment
 DREAMSDK_USE_WRAPPERS := $(if $(filter DreamSDK,$(ENVIRONMENT_NAME)),RAKE_AVAILABLE=$(RAKE_AVAILABLE),)
