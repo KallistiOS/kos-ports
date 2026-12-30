@@ -1,0 +1,30 @@
+diff --git a/src/render/dreamcast/SDL_render_dreamcast_pvr_texture.c b/src/render/dreamcast/SDL_render_dreamcast_pvr_texture.c
+index b37aff6..9828519 100644
+--- a/src/render/dreamcast/SDL_render_dreamcast_pvr_texture.c
++++ b/src/render/dreamcast/SDL_render_dreamcast_pvr_texture.c
+@@ -23,6 +23,10 @@
+ #define DC_PVR_TEST_ALLOC_STAGE_HINT "SDL_DC_PVR_TEST_ALLOC_STAGE"
+ #define DC_PVR_TEST_ALLOC_COUNTDOWN_HINT "SDL_DC_PVR_TEST_ALLOC_COUNTDOWN"
+ 
++#ifndef PVR_TXRFMT_X32_STRIDE
++#define PVR_TXRFMT_X32_STRIDE (1 << 25)
++#endif
++
+ typedef enum DC_PVR_TestAllocStage
+ {
+     DC_PVR_TEST_ALLOC_NONE,
+diff --git a/src/video/dreamcast/SDL_dreamcastframebuffer.c b/src/video/dreamcast/SDL_dreamcastframebuffer.c
+index f72d768..d7ac91b 100644
+--- a/src/video/dreamcast/SDL_dreamcastframebuffer.c
++++ b/src/video/dreamcast/SDL_dreamcastframebuffer.c
+@@ -28,6 +28,10 @@
+ #include "../../SDL_utils_c.h"
+ #include "../../events/SDL_mouse_c.h"
+ 
++#ifndef PVR_TXRFMT_X32_STRIDE
++#define PVR_TXRFMT_X32_STRIDE (1 << 25)
++#endif
++
+ int sdl_dc_pvr_inited =0;
+ #define DREAMCAST_SURFACE "_SDL_DreamcastSurface"
+ static int sdl_dc_textured=0;
