@@ -1,0 +1,9 @@
+xm_aica plays XM modules on the Dreamcast. The sound processor does all the work
+while a song plays. Instruments of songs can be used as sound effects, and a
+program can read which notes have just begun. KOS's own sound effects and streams
+continue to work.
+
+XM files are loaded directly. Tools for the PC, which convert songs in advance or
+check them, are not part of this port. They can be built from the source.
+
+URL: https://github.com/Octoate/xm_aica
